@@ -3,10 +3,10 @@ const app = express();
 const sequelize = require('./db');
 
 const routes = require('./routes');
+const cookieParser = require('cookie-parser');
 
 app.use(express.json());
-app.use('/api/v1', routes);
+app.use(express.urlencoded({extended:false}));
 
-sequelize.sync().then(() => {
-  app.listen(3000, () => console.log('server running'));
-});
+app.use(morgan("dev"));
+app.use(cookieParser());
